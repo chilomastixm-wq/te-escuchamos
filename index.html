@@ -1,558 +1,1113 @@
+&lt;!DOCTYPE html&gt;
 
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Te escuchamos — Zona Sanitaria II</title>
-  <!-- Google Analytics 4 (GA4) nativo -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T7QY6LNN7M"></script>
-  <script>
+&lt;html lang=&quot;es&quot;&gt;
+
+&lt;head&gt;
+
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+  &lt;title&gt;Te escuchamos&lt;/title&gt;
+
+  &lt;!-- Google Analytics 4 (GA4) nativo --&gt;
+
+  &lt;script async src=&quot;https://www.googletagmanager.com/gtag/js?id=G-T7QY6LNN7M&quot;&gt;&lt;/script&gt;
+
+  &lt;script&gt;
+
     window.dataLayer = window.dataLayer || [];
+
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-T7QY6LNN7M', { send_page_view: false });
-  </script>
-  <style>
+
+    gtag(&#39;js&#39;, new Date());
+
+    gtag(&#39;config&#39;, &#39;G-T7QY6LNN7M&#39;, { send_page_view: false });
+
+  &lt;/script&gt;
+
+  &lt;style&gt;
+
     :root {
+
       --sj-orange: #E85D04;
+
       --sj-teal: #004F57;
+
       --sj-teal-light: #E6F2F3;
+
       --bg: #F4F7F8;
+
       --card: #FFFFFF;
+
       --text: #1E293B;
+
       --muted: #64748B;
+
       --border: #CBD5E1;
+
       --ok: #15803D;
+
       --err: #B91C1C;
+
     }
+
     * { box-sizing: border-box; }
+
     body {
+
       margin: 0;
-      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+
+      font-family: &#39;Segoe UI&#39;, Roboto, Arial, sans-serif;
+
       background: var(--bg);
+
       color: var(--text);
+
       line-height: 1.5;
+
       padding: 16px;
+
     }
+
     .container {
+
       max-width: 640px;
+
       margin: 0 auto;
+
       background: var(--card);
+
       border-radius: 14px;
+
       box-shadow: 0 4px 18px rgba(0, 79, 87, 0.08);
+
       overflow: hidden;
+
       border-top: 6px solid var(--sj-orange);
+
     }
+
     .header {
+
       background: var(--sj-teal);
+
       color: #FFFFFF;
+
       padding: 20px 24px;
+
     }
+
     .header .badge {
+
       display: inline-block;
+
       background: rgba(255,255,255,0.16);
+
       padding: 3px 10px;
+
       border-radius: 999px;
+
       font-size: 12px;
+
       letter-spacing: 0.4px;
+
       text-transform: uppercase;
+
       margin-bottom: 8px;
+
     }
+
     .header h1 {
+
       margin: 0 0 4px 0;
+
       font-size: 24px;
+
       font-weight: 700;
+
     }
+
     .header p {
+
       margin: 0;
+
       font-size: 13px;
+
       opacity: 0.92;
+
     }
+
     .body {
+
       padding: 22px 24px 28px;
+
     }
+
     .notice {
+
       background: var(--sj-teal-light);
+
       border-left: 4px solid var(--sj-teal);
+
       padding: 10px 14px;
+
       border-radius: 6px;
+
       font-size: 13px;
+
       margin-bottom: 18px;
+
     }
+
     .hidden { display: none !important; }
+
     .back-btn {
+
       background: none;
+
       border: none;
+
       color: var(--sj-teal);
+
       font-size: 13px;
+
       font-weight: 600;
+
       cursor: pointer;
+
       padding: 0 0 12px 0;
+
       display: inline-block;
+
     }
+
     .field { margin-bottom: 18px; }
+
     label.field-label {
+
       display: block;
+
       font-weight: 600;
+
       font-size: 14px;
+
       margin-bottom: 6px;
+
     }
+
     .req { color: var(--err); }
+
     .pill-group {
+
       display: grid;
+
       grid-template-columns: repeat(3, 1fr);
+
       gap: 8px;
+
     }
+
     .pill-btn {
+
       border: 2px solid var(--border);
+
       background: #FFF;
+
       border-radius: 10px;
+
       padding: 12px 8px;
+
       text-align: center;
+
       font-weight: 600;
+
       font-size: 14px;
+
       cursor: pointer;
+
       transition: all 0.15s ease;
+
     }
+
     .pill-btn.active {
+
       border-color: var(--sj-orange);
+
       background: #FFF4ED;
+
       color: #9A3412;
+
     }
-    select, input[type="number"], textarea {
+
+    select, input[type=&quot;number&quot;], textarea {
+
       width: 100%;
+
       padding: 11px 12px;
+
       border: 1.5px solid var(--border);
+
       border-radius: 8px;
+
       font-size: 15px;
+
       font-family: inherit;
+
       background: #FFF;
+
     }
+
     select:focus, input:focus, textarea:focus {
+
       outline: none;
+
       border-color: var(--sj-teal);
+
     }
+
     .stars { display: flex; gap: 8px; }
+
     .star-btn {
+
       flex: 1;
+
       padding: 10px;
+
       border: 1.5px solid var(--border);
+
       border-radius: 8px;
+
       background: #FFF;
+
       font-size: 16px;
+
       font-weight: 700;
+
       cursor: pointer;
+
     }
+
     .star-btn.active {
+
       background: var(--sj-teal);
+
       color: #FFF;
+
       border-color: var(--sj-teal);
+
     }
+
     .submit-btn {
+
       width: 100%;
+
       background: var(--sj-orange);
+
       color: #FFF;
+
       border: none;
+
       border-radius: 10px;
+
       padding: 14px;
+
       font-size: 16px;
+
       font-weight: 700;
+
       cursor: pointer;
+
       margin-top: 8px;
+
     }
+
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
     .hub-btn {
+
       display: block;
+
       width: 100%;
+
       text-align: left;
+
       padding: 12px 14px;
+
       margin-bottom: 10px;
+
       border: 1.5px solid var(--border);
+
       border-radius: 10px;
+
       background: #FFF;
+
       color: var(--sj-teal);
+
       font-weight: 600;
+
       font-size: 15px;
+
       font-family: inherit;
+
       cursor: pointer;
+
     }
+
     .hub-btn:hover {
+
       border-color: var(--sj-orange);
+
       background: #FFF9F5;
+
     }
+
     .hub-btn span {
+
       display: block;
+
       font-size: 12px;
+
       color: var(--muted);
+
       font-weight: 400;
+
       margin-top: 2px;
+
     }
+
     .success-box {
+
       text-align: center;
+
       padding: 28px 16px;
+
     }
+
     .success-box h2 { color: var(--ok); margin-top: 0; }
+
     .error-msg {
+
       color: var(--err);
+
       font-size: 13px;
+
       margin-top: 8px;
+
       display: none;
+
     }
+
     .footer-legal {
+
       font-size: 11px;
+
       color: var(--muted);
+
       margin-top: 18px;
+
       border-top: 1px solid #E2E8F0;
+
       padding-top: 12px;
+
     }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      <div class="badge">Zona Sanitaria II</div>
-      <h1>Te escuchamos</h1>
-      <p id="headerSubtitle">Cargando unidad funcional...</p>
-    </div>
+
+  &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;div class=&quot;container&quot;&gt;
+
+    &lt;div class=&quot;header&quot;&gt;
+
+      &lt;h1&gt;Te escuchamos&lt;/h1&gt;
+
+      &lt;p id=&quot;headerSubtitle&quot;&gt;Cargando unidad funcional...&lt;/p&gt;
+
+    &lt;/div&gt;
+
+
 
     <div class="body">
+
       <div id="hubView" class="hidden">
+
         <div class="notice">
+
           Seleccione el hospital para acceder a su Unidad Funcional de Recepción, Informes y Orientación al Paciente o Usuario.
+
         </div>
+
         <div id="hubList"></div>
+
       </div>
+
+
 
       <form id="feedbackForm" class="hidden" novalidate>
+
         <button type="button" id="backToHubBtn" class="back-btn hidden">← Cambiar de hospital</button>
 
+
+
         <div class="notice">
+
           Su opinión es anónima (Ley 25.326) y nos ayuda a mejorar la atención en Recepción, Informes y Orientación (Ley 26.529 y Ley Nicolás 27.797).
+
         </div>
 
+
+
         <div class="field">
+
           <label class="field-label">1. ¿Qué desea registrar? <span class="req">*</span></label>
+
           <div class="pill-group" id="tipoGroup">
+
             <button type="button" class="pill-btn" data-val="Queja">Queja</button>
+
             <button type="button" class="pill-btn" data-val="Sugerencia">Sugerencia</button>
+
             <button type="button" class="pill-btn" data-val="Agradecimiento">Agradecimiento</button>
+
           </div>
+
           <input type="hidden" id="tipoRegistro" required>
+
         </div>
 
+
+
         <div class="field">
+
           <label class="field-label" for="motivoPrincipal">2. Motivo principal <span class="req">*</span></label>
+
           <select id="motivoPrincipal" required>
+
             <option value="">Seleccione una opción...</option>
+
             <option value="Demora en atención">Demora en atención</option>
+
             <option value="Trato en ventanilla">Trato en ventanilla</option>
+
             <option value="Gestión de turnos / Chatbot">Gestión de turnos / Chatbot</option>
+
             <option value="Información / Orientación">Información / Orientación</option>
+
             <option value="Infraestructura / Señalética">Infraestructura / Señalética</option>
+
             <option value="Reconocimiento al personal">Reconocimiento al personal</option>
+
             <option value="Otro">Otro</option>
+
           </select>
+
         </div>
 
+
+
         <div class="field">
+
           <label class="field-label" for="canalAtencion">3. Sector / Canal de atención <span class="req">*</span></label>
+
           <select id="canalAtencion" required>
+
             <option value="">Seleccione una opción...</option>
+
             <option value="Presencial Ventanilla">Presencial en Ventanilla de Recepción</option>
+
             <option value="Orientación e Informes">Mesa de Orientación e Informes</option>
+
             <option value="Asistencia Chatbot / Turnero">Asistencia en Turnero / Chatbot</option>
+
           </select>
+
         </div>
 
+
+
         <div class="field">
+
           <label class="field-label">4. Calificación de la atención recibida (1 = Muy mala, 5 = Excelente) <span class="req">*</span></label>
+
           <div class="stars" id="califGroup">
+
             <button type="button" class="star-btn" data-val="1">1</button>
+
             <button type="button" class="star-btn" data-val="2">2</button>
+
             <button type="button" class="star-btn" data-val="3">3</button>
+
             <button type="button" class="star-btn" data-val="4">4</button>
+
             <button type="button" class="star-btn" data-val="5">5</button>
+
           </div>
+
           <input type="hidden" id="calificacion" required>
+
         </div>
 
+
+
         <div class="field">
+
           <label class="field-label" for="tiempoEspera">5. Tiempo aproximado de espera (en minutos)</label>
+
           <input type="number" id="tiempoEspera" min="0" max="480" placeholder="Ej: 15">
+
         </div>
 
+
+
         <div class="field">
+
           <label class="field-label" for="resueltoMomento">6. ¿Se resolvió su consulta o necesidad en el momento?</label>
+
           <select id="resueltoMomento">
+
             <option value="Sí">Sí</option>
+
             <option value="No">No</option>
+
             <option value="No aplica">No aplica</option>
+
           </select>
+
         </div>
 
+
+
         <div class="field">
+
           <label class="field-label" for="detalleRelato">7. Cuéntenos brevemente lo sucedido o su sugerencia</label>
+
           <textarea id="detalleRelato" rows="3" maxlength="1000" placeholder="No incluya datos personales sensibles si desea mantener el anonimato."></textarea>
+
         </div>
 
+
+
         <div class="field">
+
           <label class="field-label" for="requiereSeguimiento">8. ¿Considera que este caso requiere seguimiento del área de Calidad?</label>
+
           <select id="requiereSeguimiento">
+
             <option value="No">No</option>
+
             <option value="Sí">Sí</option>
+
           </select>
+
         </div>
+
+
 
         <div class="error-msg" id="errorMsg">Complete los campos obligatorios marcados con *.</div>
+
         <button type="submit" class="submit-btn" id="submitBtn">Enviar registro</button>
+
       </form>
 
+
+
       <div class="success-box hidden" id="successBox">
+
         <h2>¡Registro enviado correctamente!</h2>
+
         <p>Gracias por aportar a la mejora continua de <strong id="successHospital"></strong>.</p>
+
         <p style="font-size:13px; color:#475569;">Código de seguimiento: <strong id="codigoReg"></strong></p>
+
       </div>
+
+
 
       <div class="footer-legal">
-        Circuito Te escuchamos · Zona Sanitaria II.
-      </div>
-    </div>
-  </div>
 
-  <script>
+        Circuito Te Escuchamos
+
+      </div>
+
+    </div>
+
+  &lt;/div&gt;
+
+
+
+  &lt;script&gt;
+
     (function () {
-      const API_URL = 'https://script.google.com/macros/s/AKfycbzpjy5OSRP9QBMOs9OH4k8ovSt8R8RMOmSJKK41-WSGoae4HIyKcRTKiwYjFCmLuYWDEA/exec';
+
+      const API_URL = &#39;https://script.google.com/macros/s/AKfycbzpjy5OSRP9QBMOs9OH4k8ovSt8R8RMOmSJKK41-WSGoae4HIyKcRTKiwYjFCmLuYWDEA/exec&#39;;
+
+
 
       const HOSPITALES = {
-        caucete: { slug: 'caucete', nombre: 'Hospital Dr. César Aguilar', departamento: 'Caucete', localidad: 'Caucete', unidad: 'Unidad Funcional de Recepción, Informes y Orientación al Paciente o Usuario' },
-        '25demayo': { slug: '25demayo', nombre: 'Hospital 25 de Mayo', departamento: '25 de Mayo', localidad: '25 de Mayo', unidad: 'Unidad Funcional de Recepción, Informes y Orientación al Paciente o Usuario' },
-        angaco: { slug: 'angaco', nombre: 'Hospital Dr. Alfredo Rizo Esparza', departamento: 'Angaco', localidad: 'Angaco', unidad: 'Unidad Funcional de Recepción, Informes y Orientación al Paciente o Usuario' },
-        sanmartin: { slug: 'sanmartin', nombre: 'Hospital Dra. Stella Molina', departamento: 'San Martín', localidad: 'San Martín', unidad: 'Unidad Funcional de Recepción, Informes y Orientación al Paciente o Usuario' },
-        vallefertil: { slug: 'vallefertil', nombre: 'Hospital Dr. Alejandro Albarracín', departamento: 'Valle Fértil', localidad: 'Valle Fértil', unidad: 'Unidad Funcional de Recepción, Informes y Orientación al Paciente o Usuario' }
+
+        caucete: { slug: &#39;caucete&#39;, nombre: &#39;Hospital Dr. César Aguilar&#39;, departamento: &#39;Caucete&#39;, localidad: &#39;Caucete&#39;, unidad: &#39;Unidad Funcional de Recepción, Informes y Orientación al Paciente o Usuario&#39; },
+
+        &#39;25demayo&#39;: { slug: &#39;25demayo&#39;, nombre: &#39;Hospital 25 de Mayo&#39;, departamento: &#39;25 de Mayo&#39;, localidad: &#39;25 de Mayo&#39;, unidad: &#39;Unidad Funcional de Recepción, Informes y Orientación al Paciente o Usuario&#39; },
+
+        angaco: { slug: &#39;angaco&#39;, nombre: &#39;Hospital Dr. Alfredo Rizo Esparza&#39;, departamento: &#39;Angaco&#39;, localidad: &#39;Angaco&#39;, unidad: &#39;Unidad Funcional de Recepción, Informes y Orientación al Paciente o Usuario&#39; },
+
+        sanmartin: { slug: &#39;sanmartin&#39;, nombre: &#39;Hospital Dra. Stella Molina&#39;, departamento: &#39;San Martín&#39;, localidad: &#39;San Martín&#39;, unidad: &#39;Unidad Funcional de Recepción, Informes y Orientación al Paciente o Usuario&#39; },
+
+        vallefertil: { slug: &#39;vallefertil&#39;, nombre: &#39;Hospital Dr. Alejandro Albarracín&#39;, departamento: &#39;Valle Fértil&#39;, localidad: &#39;Valle Fértil&#39;, unidad: &#39;Unidad Funcional de Recepción, Informes y Orientación al Paciente o Usuario&#39; }
+
       };
 
+
+
       const params = new URLSearchParams(window.location.search);
-      const slugParam = (params.get('hospital') || params.get('h') || '').toLowerCase().trim();
+
+      const slugParam = (params.get(&#39;hospital&#39;) || params.get(&#39;h&#39;) || &#39;&#39;).toLowerCase().trim();
+
       let hospitalActual = HOSPITALES[slugParam] || null;
+
       const abiertoPorUrlDirecta = Boolean(hospitalActual);
 
-      const subtitleEl = document.getElementById('headerSubtitle');
-      const hubView = document.getElementById('hubView');
-      const hubList = document.getElementById('hubList');
-      const formEl = document.getElementById('feedbackForm');
-      const backToHubBtn = document.getElementById('backToHubBtn');
-      const successBox = document.getElementById('successBox');
-      const errorMsg = document.getElementById('errorMsg');
 
-      let sessionIdGa4 = '';
+
+      const subtitleEl = document.getElementById(&#39;headerSubtitle&#39;);
+
+      const hubView = document.getElementById(&#39;hubView&#39;);
+
+      const hubList = document.getElementById(&#39;hubList&#39;);
+
+      const formEl = document.getElementById(&#39;feedbackForm&#39;);
+
+      const backToHubBtn = document.getElementById(&#39;backToHubBtn&#39;);
+
+      const successBox = document.getElementById(&#39;successBox&#39;);
+
+      const errorMsg = document.getElementById(&#39;errorMsg&#39;);
+
+
+
+      let sessionIdGa4 = &#39;&#39;;
+
       let baseParams = {};
+
       let formStarted = false;
+
       let formSubmitted = false;
+
       let abandonSent = false;
+
       let startTimeMs = null;
-      let lastFieldTouched = 'ninguno';
+
+      let lastFieldTouched = &#39;ninguno&#39;;
+
+
 
       function getFranjaLocal() {
+
         const h = new Date().getHours();
-        if (h >= 7 && h < 13) return 'Mañana 07-13h';
-        if (h >= 13 && h < 19) return 'Tarde 13-19h';
-        return 'Noche 19-07h';
+
+        if (h &gt;= 7 &amp;&amp; h &lt; 13) return &#39;Mañana 07-13h&#39;;
+
+        if (h &gt;= 13 &amp;&amp; h &lt; 19) return &#39;Tarde 13-19h&#39;;
+
+        return &#39;Noche 19-07h&#39;;
+
       }
+
+
 
       function mostrarSelector() {
+
         hospitalActual = null;
-        formEl.classList.add('hidden');
-        successBox.classList.add('hidden');
-        hubView.classList.remove('hidden');
-        subtitleEl.textContent = 'Seleccione el hospital para acceder a su Unidad Funcional de Recepción, Informes y Orientación';
+
+        formEl.classList.add(&#39;hidden&#39;);
+
+        successBox.classList.add(&#39;hidden&#39;);
+
+        hubView.classList.remove(&#39;hidden&#39;);
+
+        subtitleEl.textContent = &#39;Seleccione el hospital para acceder a su Unidad Funcional de Recepción, Informes y Orientación&#39;;
+
       }
+
+
 
       function abrirFormularioHospital(hosp) {
+
         hospitalActual = hosp;
-        sessionIdGa4 = 'CRS_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+
+        sessionIdGa4 = &#39;CRS_&#39; + Date.now() + &#39;_&#39; + Math.random().toString(36).slice(2, 7);
+
         formStarted = false;
+
         formSubmitted = false;
+
         abandonSent = false;
+
         startTimeMs = null;
-        lastFieldTouched = 'ninguno';
+
+        lastFieldTouched = &#39;ninguno&#39;;
+
+
 
         baseParams = {
+
           hospital_slug: hosp.slug,
+
           hospital_nombre: hosp.nombre,
+
           localidad: hosp.localidad,
+
           departamento: hosp.departamento,
+
           unidad_funcional: hosp.unidad,
+
           franja_horaria: getFranjaLocal(),
+
           session_id_crs: sessionIdGa4
+
         };
+
+
 
         formEl.reset();
-        document.getElementById('tipoRegistro').value = '';
-        document.getElementById('calificacion').value = '';
-        document.querySelectorAll('.pill-btn, .star-btn').forEach(function (b) { b.classList.remove('active'); });
-        errorMsg.style.display = 'none';
-        const btn = document.getElementById('submitBtn');
+
+        document.getElementById(&#39;tipoRegistro&#39;).value = &#39;&#39;;
+
+        document.getElementById(&#39;calificacion&#39;).value = &#39;&#39;;
+
+        document.querySelectorAll(&#39;.pill-btn, .star-btn&#39;).forEach(function (b) { b.classList.remove(&#39;active&#39;); });
+
+        errorMsg.style.display = &#39;none&#39;;
+
+        const btn = document.getElementById(&#39;submitBtn&#39;);
+
         btn.disabled = false;
-        btn.textContent = 'Enviar registro';
 
-        subtitleEl.innerHTML = '<strong>' + hosp.nombre + '</strong> (' + hosp.localidad + ') · ' + hosp.unidad;
-        hubView.classList.add('hidden');
-        successBox.classList.add('hidden');
-        formEl.classList.remove('hidden');
+        btn.textContent = &#39;Enviar registro&#39;;
+
+
+
+        subtitleEl.innerHTML = &#39;&lt;strong&gt;&#39; + hosp.nombre + &#39;&lt;/strong&gt; (&#39; + hosp.localidad + &#39;) · &#39; + hosp.unidad;
+
+        hubView.classList.add(&#39;hidden&#39;);
+
+        successBox.classList.add(&#39;hidden&#39;);
+
+        formEl.classList.remove(&#39;hidden&#39;);
+
         if (!abiertoPorUrlDirecta) {
-          backToHubBtn.classList.remove('hidden');
+
+          backToHubBtn.classList.remove(&#39;hidden&#39;);
+
         } else {
-          backToHubBtn.classList.add('hidden');
+
+          backToHubBtn.classList.add(&#39;hidden&#39;);
+
         }
 
-        if (typeof gtag === 'function') {
-          gtag('event', 'crs_form_view', baseParams);
+
+
+        if (typeof gtag === &#39;function&#39;) {
+
+          gtag(&#39;event&#39;, &#39;crs_form_view&#39;, baseParams);
+
         }
+
       }
+
+
 
       function marcarInicio(campo) {
+
         if (!hospitalActual) return;
+
         lastFieldTouched = campo;
+
         if (!formStarted) {
+
           formStarted = true;
+
           startTimeMs = Date.now();
-          if (typeof gtag === 'function') {
-            gtag('event', 'crs_form_start', Object.assign({}, baseParams, {
+
+          if (typeof gtag === &#39;function&#39;) {
+
+            gtag(&#39;event&#39;, &#39;crs_form_start&#39;, Object.assign({}, baseParams, {
+
               primer_campo: campo
+
             }));
+
           }
+
         }
+
       }
+
+
 
       function enviarAbandono() {
-        if (hospitalActual && formStarted && !formSubmitted && !abandonSent) {
+
+        if (hospitalActual &amp;&amp; formStarted &amp;&amp; !formSubmitted &amp;&amp; !abandonSent) {
+
           abandonSent = true;
+
           const seg = startTimeMs ? Math.round((Date.now() - startTimeMs) / 1000) : 0;
-          if (typeof gtag === 'function') {
-            gtag('event', 'crs_form_abandon', Object.assign({}, baseParams, {
+
+          if (typeof gtag === &#39;function&#39;) {
+
+            gtag(&#39;event&#39;, &#39;crs_form_abandon&#39;, Object.assign({}, baseParams, {
+
               ultimo_campo: lastFieldTouched,
+
               tiempo_en_formulario_seg: seg,
-              transport_type: 'beacon'
+
+              transport_type: &#39;beacon&#39;
+
             }));
+
           }
+
         }
+
       }
 
-      window.addEventListener('pagehide', enviarAbandono);
-      document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'hidden') enviarAbandono();
+
+
+      window.addEventListener(&#39;pagehide&#39;, enviarAbandono);
+
+      document.addEventListener(&#39;visibilitychange&#39;, function () {
+
+        if (document.visibilityState === &#39;hidden&#39;) enviarAbandono();
+
       });
+
+
 
       Object.values(HOSPITALES).forEach(function (h) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'hub-btn';
-        btn.innerHTML = h.nombre + '<span>Localidad: ' + h.localidad + '</span>';
-        btn.addEventListener('click', function () {
+
+        const btn = document.createElement(&#39;button&#39;);
+
+        btn.type = &#39;button&#39;;
+
+        btn.className = &#39;hub-btn&#39;;
+
+        btn.innerHTML = h.nombre + &#39;&lt;span&gt;Localidad: &#39; + h.localidad + &#39;&lt;/span&gt;&#39;;
+
+        btn.addEventListener(&#39;click&#39;, function () {
+
           abrirFormularioHospital(h);
+
         });
+
         hubList.appendChild(btn);
+
       });
 
-      backToHubBtn.addEventListener('click', function () {
+
+
+      backToHubBtn.addEventListener(&#39;click&#39;, function () {
+
         enviarAbandono();
+
         mostrarSelector();
+
       });
 
-      document.querySelectorAll('#tipoGroup .pill-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('#tipoGroup .pill-btn').forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          document.getElementById('tipoRegistro').value = btn.dataset.val;
-          marcarInicio('tipo_registro');
+
+
+      document.querySelectorAll(&#39;#tipoGroup .pill-btn&#39;).forEach(function (btn) {
+
+        btn.addEventListener(&#39;click&#39;, function () {
+
+          document.querySelectorAll(&#39;#tipoGroup .pill-btn&#39;).forEach(function (b) { b.classList.remove(&#39;active&#39;); });
+
+          btn.classList.add(&#39;active&#39;);
+
+          document.getElementById(&#39;tipoRegistro&#39;).value = btn.dataset.val;
+
+          marcarInicio(&#39;tipo_registro&#39;);
+
         });
+
       });
 
-      document.querySelectorAll('#califGroup .star-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('#califGroup .star-btn').forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          document.getElementById('calificacion').value = btn.dataset.val;
-          marcarInicio('calificacion');
+
+
+      document.querySelectorAll(&#39;#califGroup .star-btn&#39;).forEach(function (btn) {
+
+        btn.addEventListener(&#39;click&#39;, function () {
+
+          document.querySelectorAll(&#39;#califGroup .star-btn&#39;).forEach(function (b) { b.classList.remove(&#39;active&#39;); });
+
+          btn.classList.add(&#39;active&#39;);
+
+          document.getElementById(&#39;calificacion&#39;).value = btn.dataset.val;
+
+          marcarInicio(&#39;calificacion&#39;);
+
         });
+
       });
 
-      ['motivoPrincipal', 'canalAtencion', 'tiempoEspera', 'resueltoMomento', 'detalleRelato', 'requiereSeguimiento']
+
+
+      [&#39;motivoPrincipal&#39;, &#39;canalAtencion&#39;, &#39;tiempoEspera&#39;, &#39;resueltoMomento&#39;, &#39;detalleRelato&#39;, &#39;requiereSeguimiento&#39;]
+
         .forEach(function (id) {
+
           const el = document.getElementById(id);
-          el.addEventListener('focus', function () { marcarInicio(id); });
-          el.addEventListener('change', function () { marcarInicio(id); });
+
+          el.addEventListener(&#39;focus&#39;, function () { marcarInicio(id); });
+
+          el.addEventListener(&#39;change&#39;, function () { marcarInicio(id); });
+
         });
 
-      formEl.addEventListener('submit', function (e) {
+
+
+      formEl.addEventListener(&#39;submit&#39;, function (e) {
+
         e.preventDefault();
+
         if (!hospitalActual) return;
 
-        const tipoRegistro = document.getElementById('tipoRegistro').value;
-        const motivoPrincipal = document.getElementById('motivoPrincipal').value;
-        const canalAtencion = document.getElementById('canalAtencion').value;
-        const calificacion = document.getElementById('calificacion').value;
+
+
+        const tipoRegistro = document.getElementById(&#39;tipoRegistro&#39;).value;
+
+        const motivoPrincipal = document.getElementById(&#39;motivoPrincipal&#39;).value;
+
+        const canalAtencion = document.getElementById(&#39;canalAtencion&#39;).value;
+
+        const calificacion = document.getElementById(&#39;calificacion&#39;).value;
+
+
 
         if (!tipoRegistro || !motivoPrincipal || !canalAtencion || !calificacion) {
-          errorMsg.textContent = 'Complete los campos obligatorios marcados con *.';
-          errorMsg.style.display = 'block';
-          return;
-        }
-        errorMsg.style.display = 'none';
 
-        const btn = document.getElementById('submitBtn');
+          errorMsg.textContent = &#39;Complete los campos obligatorios marcados con *.&#39;;
+
+          errorMsg.style.display = &#39;block&#39;;
+
+          return;
+
+        }
+
+        errorMsg.style.display = &#39;none&#39;;
+
+
+
+        const btn = document.getElementById(&#39;submitBtn&#39;);
+
         btn.disabled = true;
-        btn.textContent = 'Enviando...';
+
+        btn.textContent = &#39;Enviando...&#39;;
+
+
 
         const payload = {
+
           hospitalSlug: hospitalActual.slug,
+
           tipoRegistro: tipoRegistro,
+
           motivoPrincipal: motivoPrincipal,
+
           canalAtencion: canalAtencion,
+
           calificacion: calificacion,
-          tiempoEspera: document.getElementById('tiempoEspera').value,
-          resueltoMomento: document.getElementById('resueltoMomento').value,
-          detalleRelato: document.getElementById('detalleRelato').value,
-          requiereSeguimiento: document.getElementById('requiereSeguimiento').value,
+
+          tiempoEspera: document.getElementById(&#39;tiempoEspera&#39;).value,
+
+          resueltoMomento: document.getElementById(&#39;resueltoMomento&#39;).value,
+
+          detalleRelato: document.getElementById(&#39;detalleRelato&#39;).value,
+
+          requiereSeguimiento: document.getElementById(&#39;requiereSeguimiento&#39;).value,
+
           sessionIdGa4: sessionIdGa4
+
         };
 
+
+
         fetch(API_URL, {
-          method: 'POST',
+
+          method: &#39;POST&#39;,
+
           body: JSON.stringify(payload)
+
         })
+
           .then(function (resp) { return resp.json(); })
+
           .then(function (res) {
-            if (!res.ok) throw new Error(res.error || 'Error desconocido');
+
+            if (!res.ok) throw new Error(res.error || &#39;Error desconocido&#39;);
+
             formSubmitted = true;
+
             const seg = startTimeMs ? Math.round((Date.now() - startTimeMs) / 1000) : 0;
-            if (typeof gtag === 'function') {
-              gtag('event', 'crs_form_submit', Object.assign({}, baseParams, {
+
+            if (typeof gtag === &#39;function&#39;) {
+
+              gtag(&#39;event&#39;, &#39;crs_form_submit&#39;, Object.assign({}, baseParams, {
+
                 tipo_registro: tipoRegistro,
+
                 motivo_principal: motivoPrincipal,
+
                 calificacion: Number(calificacion),
+
                 tiempo_en_formulario_seg: seg
+
               }));
+
             }
-            formEl.classList.add('hidden');
-            document.getElementById('successHospital').textContent = hospitalActual.nombre;
-            document.getElementById('codigoReg').textContent = res.idRegistro;
-            successBox.classList.remove('hidden');
+
+            formEl.classList.add(&#39;hidden&#39;);
+
+            document.getElementById(&#39;successHospital&#39;).textContent = hospitalActual.nombre;
+
+            document.getElementById(&#39;codigoReg&#39;).textContent = res.idRegistro;
+
+            successBox.classList.remove(&#39;hidden&#39;);
+
           })
+
           .catch(function (err) {
+
             btn.disabled = false;
-            btn.textContent = 'Enviar registro';
-            errorMsg.textContent = 'No se pudo enviar: ' + (err.message || err);
-            errorMsg.style.display = 'block';
+
+            btn.textContent = &#39;Enviar registro&#39;;
+
+            errorMsg.textContent = &#39;No se pudo enviar: &#39; + (err.message || err);
+
+            errorMsg.style.display = &#39;block&#39;;
+
           });
+
       });
 
+
+
       if (hospitalActual) {
+
         abrirFormularioHospital(hospitalActual);
+
       } else {
+
         mostrarSelector();
+
       }
+
     })();
-  </script>
-</body>
-</html>
+
+  &lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
